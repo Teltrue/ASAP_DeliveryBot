@@ -1,0 +1,4 @@
+
+KERNEL=="ttyAMA0", SYMLINK+="asap_delivery_arduino", MODE="0660", GROUP="dialout"
+# Camsense X1 lidar: the only FTDI (0403:6001) USB serial on the Pi (the Nano is on the UART)
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6001", SYMLINK+="asap_delivery_lidar", MODE="0660", GROUP="dialout"

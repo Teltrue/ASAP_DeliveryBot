@@ -1,0 +1,11 @@
+# Wheel geometry, measured from the CAD.
+diff_drive_controller:
+  ros__parameters:
+
+    wheel_separation: 0.192273
+    wheel_radius: 0.034
+
+wheel_params:
+  ros__parameters:
+    wheel_width: 0.027
+    wheel_mass: 0.03339
