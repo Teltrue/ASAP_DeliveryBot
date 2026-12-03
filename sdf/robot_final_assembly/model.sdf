@@ -1,0 +1,375 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="robot_final_assembly">
+    <link name="Robot_final_assembly_5">
+      <pose>-0.29877979 0.03525192 0.41163085 0 0 0</pose>
+      <inertial>
+        <pose>-0.00012518 0.00731277 -0.01103092 0 0 0</pose>
+        <mass>0.88422397</mass>
+        <inertia><ixx>0.0098867861</ixx><ixy>0.0000053265</ixy><ixz>-0.0000002216</ixz><iyy>0.0038143229</iyy><iyz>-0.0003938552</iyz><izz>0.0105296709</izz></inertia>
+      </inertial>
+      <visual name="visual_0">
+        <pose>0.29877979 -0.03525192 -0.41163085 0 0 0</pose>
+        <geometry><mesh><uri>package://robot_final_assembly_description/meshes/Robot_final_assembly_5.stl</uri><scale>1 1 1</scale></mesh></geometry>
+        <material><ambient>0.56 0.65 0.73 1</ambient><diffuse>0.56 0.65 0.73 1</diffuse></material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry><box><size>0.16500001 0.32000002 0.17300001</size></box></geometry>
+        <surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface>
+      </collision>
+    </link>
+    <link name="Robot_final_assembly_12">
+      <pose>-0.29776336 -0.06110842 0.46664104 0 0 0</pose>
+      <inertial>
+        <pose>-0.00000968 0.00798842 0.00718977 0 0 0</pose>
+        <mass>0.09757722</mass>
+        <inertia><ixx>0.0001206525</ixx><ixy>0.0000000506</ixy><ixz>-0.0000000103</ixz><iyy>0.0001958884</iyy><iyz>0.0000007287</iyz><izz>0.0003153763</izz></inertia>
+      </inertial>
+      <visual name="visual_0">
+        <pose>0.29776336 0.06110842 -0.46664104 0 0 0</pose>
+        <geometry><mesh><uri>package://robot_final_assembly_description/meshes/Robot_final_assembly_12.stl</uri><scale>1 1 1</scale></mesh></geometry>
+        <material><ambient>0.56 0.65 0.73 1</ambient><diffuse>0.56 0.65 0.73 1</diffuse></material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry><box><size>0.16499999 0.12750001 0.02097577</size></box></geometry>
+        <surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface>
+      </collision>
+    </link>
+    <link name="Robot_final_assembly_1">
+      <pose>-0.3954162 0.03462963 0.32413086 0 0 0</pose>
+      <inertial>
+        <pose>-0.00000008 0.00000002 0.00000002 0 0 0</pose>
+        <mass>0.02183821</mass>
+        <inertia><ixx>0.0000201045</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.0000117863</iyy><iyz>0</iyz><izz>0.0000117862</izz></inertia>
+      </inertial>
+      <visual name="visual_0">
+        <pose>0.3954162 -0.03462963 -0.32413086 0 0 0</pose>
+        <geometry><mesh><uri>package://robot_final_assembly_description/meshes/Robot_final_assembly_1.stl</uri><scale>1 1 1</scale></mesh></geometry>
+        <material><ambient>0.56 0.65 0.73 1</ambient><diffuse>0.56 0.65 0.73 1</diffuse></material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry><box><size>0.02700001 0.068 0.06800002</size></box></geometry>
+        <surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface>
+      </collision>
+    </link>
+    <link name="Robot_final_assembly_2">
+      <pose>-0.20314334 0.03462963 0.32413086 0 0 0</pose>
+      <inertial>
+        <pose>0.00000008 -0.00000001 -0.00000001 0 0 0</pose>
+        <mass>0.02183821</mass>
+        <inertia><ixx>0.0000201045</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.0000117862</iyy><iyz>0</iyz><izz>0.0000117863</izz></inertia>
+      </inertial>
+      <visual name="visual_0">
+        <pose>0.20314334 -0.03462963 -0.32413086 0 0 0</pose>
+        <geometry><mesh><uri>package://robot_final_assembly_description/meshes/Robot_final_assembly_2.stl</uri><scale>1 1 1</scale></mesh></geometry>
+        <material><ambient>0.56 0.65 0.73 1</ambient><diffuse>0.56 0.65 0.73 1</diffuse></material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry><box><size>0.02700001 0.068 0.06800002</size></box></geometry>
+        <surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface>
+      </collision>
+    </link>
+    <link name="Robot_final_assembly_6">
+      <pose>-0.24139334 0.03472963 0.33318086 0 0 0</pose>
+      <inertial>
+        <pose>0.01060104 -0.00002725 0.00788057 0 0 0</pose>
+        <mass>0.01357374</mass>
+        <inertia><ixx>0.0000043656</ixx><ixy>0.0000000007</ixy><ixz>0.0000012323</ixz><iyy>0.0000047063</iyy><iyz>-0.0000000037</iyz><izz>0.0000035707</izz></inertia>
+      </inertial>
+      <visual name="visual_0">
+        <pose>0.24139334 -0.03472963 -0.33318086 0 0 0</pose>
+        <geometry><mesh><uri>package://robot_final_assembly_description/meshes/Robot_final_assembly_6.stl</uri><scale>1 1 1</scale></mesh></geometry>
+        <material><ambient>0.56 0.65 0.73 1</ambient><diffuse>0.56 0.65 0.73 1</diffuse></material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry><box><size>0.044 0.0398 0.04789999</size></box></geometry>
+        <surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface>
+      </collision>
+    </link>
+    <link name="Robot_final_assembly_13">
+      <pose>-0.29878011 0.13426988 0.50363085 0 0 0</pose>
+      <inertial>
+        <pose>-0.00000052 0.00008705 0.00374484 0 0 0</pose>
+        <mass>0.01162761</mass>
+        <inertia><ixx>0.0000040323</ixx><ixy>-0.0000000001</ixy><ixz>-0.0000000001</ixz><iyy>0.0000039666</iyy><iyz>0.0000000119</iyz><izz>0.0000071352</izz></inertia>
+      </inertial>
+      <visual name="visual_0">
+        <pose>0.29878011 -0.13426988 -0.50363085 0 0 0</pose>
+        <geometry><mesh><uri>package://robot_final_assembly_description/meshes/Robot_final_assembly_13.stl</uri><scale>1 1 1</scale></mesh></geometry>
+        <material><ambient>0.56 0.65 0.73 1</ambient><diffuse>0.56 0.65 0.73 1</diffuse></material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry><box><size>0.06400001 0.064 0.02099997</size></box></geometry>
+        <surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface>
+      </collision>
+    </link>
+    <link name="Robot_final_assembly_3">
+      <pose>-0.39366619 0.03462963 0.32413086 0 0 0</pose>
+      <inertial>
+        <pose>-0.00121194 0 0 0 0 0</pose>
+        <mass>0.01155281</mass>
+        <inertia><ixx>0.0000056523</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.0000033853</iyy><iyz>0</iyz><izz>0.0000033853</izz></inertia>
+      </inertial>
+      <visual name="visual_0">
+        <pose>0.39366619 -0.03462963 -0.32413086 0 0 0</pose>
+        <geometry><mesh><uri>package://robot_final_assembly_description/meshes/Robot_final_assembly_3.stl</uri><scale>1 1 1</scale></mesh></geometry>
+        <material><ambient>0.56 0.65 0.73 1</ambient><diffuse>0.56 0.65 0.73 1</diffuse></material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry><box><size>0.02500001 0.0515 0.05150002</size></box></geometry>
+        <surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface>
+      </collision>
+    </link>
+    <link name="Robot_final_assembly_4">
+      <pose>-0.20214334 0.03462963 0.32413086 0 0 0</pose>
+      <inertial>
+        <pose>0.00121193 0 0 0 0 0</pose>
+        <mass>0.01155281</mass>
+        <inertia><ixx>0.0000056523</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.0000033853</iyy><iyz>0</iyz><izz>0.0000033853</izz></inertia>
+      </inertial>
+      <visual name="visual_0">
+        <pose>0.20214334 -0.03462963 -0.32413086 0 0 0</pose>
+        <geometry><mesh><uri>package://robot_final_assembly_description/meshes/Robot_final_assembly_4.stl</uri><scale>1 1 1</scale></mesh></geometry>
+        <material><ambient>0.56 0.65 0.73 1</ambient><diffuse>0.56 0.65 0.73 1</diffuse></material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry><box><size>0.02500001 0.0515 0.05150002</size></box></geometry>
+        <surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface>
+      </collision>
+    </link>
+    <link name="Robot_final_assembly_11">
+      <pose>-0.3561662 0.03452963 0.33318086 0 0 0</pose>
+      <inertial>
+        <pose>-0.00846249 -0.00001347 0.01343786 0 0 0</pose>
+        <mass>0.00870327</mass>
+        <inertia><ixx>0.0000027857</ixx><ixy>-0.0000000014</ixy><ixz>-0.000000944</ixz><iyy>0.0000032878</iyy><iyz>-0.0000000018</iyz><izz>0.0000029012</izz></inertia>
+      </inertial>
+      <visual name="visual_0">
+        <pose>0.3561662 -0.03452963 -0.33318086 0 0 0</pose>
+        <geometry><mesh><uri>package://robot_final_assembly_description/meshes/Robot_final_assembly_11.stl</uri><scale>1 1 1</scale></mesh></geometry>
+        <material><ambient>0.56 0.65 0.73 1</ambient><diffuse>0.56 0.65 0.73 1</diffuse></material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry><box><size>0.044 0.0398 0.04789999</size></box></geometry>
+        <surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface>
+      </collision>
+    </link>
+    <link name="Robot_final_assembly_7">
+      <pose>-0.23689334 0.03462963 0.33113086 0 0 0</pose>
+      <inertial>
+        <pose>0.00655279 0 0.00043634 0 0 0</pose>
+        <mass>0.00561461</mass>
+        <inertia><ixx>0.0000013721</ixx><ixy>0</ixy><ixz>-0.0000000131</ixz><iyy>0.0000010772</iyy><iyz>0</iyz><izz>0.000001099</izz></inertia>
+      </inertial>
+      <visual name="visual_0">
+        <pose>0.23689334 -0.03462963 -0.33113086 0 0 0</pose>
+        <geometry><mesh><uri>package://robot_final_assembly_description/meshes/Robot_final_assembly_7.stl</uri><scale>1 1 1</scale></mesh></geometry>
+        <material><ambient>0.56 0.65 0.73 1</ambient><diffuse>0.56 0.65 0.73 1</diffuse></material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry><box><size>0.02900001 0.037 0.037</size></box></geometry>
+        <surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface>
+      </collision>
+    </link>
+    <link name="Robot_final_assembly_8">
+      <pose>-0.3606662 0.03462963 0.33113086 0 0 0</pose>
+      <inertial>
+        <pose>-0.00655279 0 0.00043634 0 0 0</pose>
+        <mass>0.0056146</mass>
+        <inertia><ixx>0.0000013721</ixx><ixy>0</ixy><ixz>0.0000000131</ixz><iyy>0.0000010772</iyy><iyz>0</iyz><izz>0.000001099</izz></inertia>
+      </inertial>
+      <visual name="visual_0">
+        <pose>0.3606662 -0.03462963 -0.33113086 0 0 0</pose>
+        <geometry><mesh><uri>package://robot_final_assembly_description/meshes/Robot_final_assembly_8.stl</uri><scale>1 1 1</scale></mesh></geometry>
+        <material><ambient>0.56 0.65 0.73 1</ambient><diffuse>0.56 0.65 0.73 1</diffuse></material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry><box><size>0.02900001 0.037 0.037</size></box></geometry>
+        <surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface>
+      </collision>
+    </link>
+    <link name="Robot_final_assembly_10">
+      <pose>-0.21126834 0.03462963 0.32413085 0 0 0</pose>
+      <inertial>
+        <pose>0.00052836 0 0.00000002 0 0 0</pose>
+        <mass>0.00179214</mass>
+        <inertia><ixx>0.0000000342</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.000000068</iyy><iyz>0</iyz><izz>0.000000069</izz></inertia>
+      </inertial>
+      <visual name="visual_0">
+        <pose>0.21126834 -0.03462963 -0.32413085 0 0 0</pose>
+        <geometry><mesh><uri>package://robot_final_assembly_description/meshes/Robot_final_assembly_10.stl</uri><scale>1 1 1</scale></mesh></geometry>
+        <material><ambient>0.56 0.65 0.73 1</ambient><diffuse>0.56 0.65 0.73 1</diffuse></material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry><box><size>0.01825 0.01382547 0.01199999</size></box></geometry>
+        <surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface>
+      </collision>
+    </link>
+    <link name="Robot_final_assembly_9">
+      <pose>-0.3847912 0.03462963 0.32413085 0 0 0</pose>
+      <inertial>
+        <pose>-0.00052836 0 0.00000002 0 0 0</pose>
+        <mass>0.00179214</mass>
+        <inertia><ixx>0.0000000342</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.000000068</iyy><iyz>0</iyz><izz>0.000000069</izz></inertia>
+      </inertial>
+      <visual name="visual_0">
+        <pose>0.3847912 -0.03462963 -0.32413085 0 0 0</pose>
+        <geometry><mesh><uri>package://robot_final_assembly_description/meshes/Robot_final_assembly_9.stl</uri><scale>1 1 1</scale></mesh></geometry>
+        <material><ambient>0.56 0.65 0.73 1</ambient><diffuse>0.56 0.65 0.73 1</diffuse></material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry><box><size>0.01824999 0.01382547 0.01199999</size></box></geometry>
+        <surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface>
+      </collision>
+    </link>
+    <link name="Robot_final_assembly_17">
+      <pose>-0.37741619 0.03462963 0.32413086 0 0 0</pose>
+      <inertial>
+        <pose>0.00014178 0 0.00005992 0 0 0</pose>
+        <mass>0.00059234</mass>
+        <inertia><ixx>0.0000000026</ixx><ixy>0</ixy><ixz>0.0000000002</ixz><iyy>0.000000024</iyy><iyz>0</iyz><izz>0.0000000241</izz></inertia>
+      </inertial>
+      <visual name="visual_0">
+        <pose>0.37741619 -0.03462963 -0.32413086 0 0 0</pose>
+        <geometry><mesh><uri>package://robot_final_assembly_description/meshes/Robot_final_assembly_17.stl</uri><scale>1 1 1</scale></mesh></geometry>
+        <material><ambient>0.56 0.65 0.73 1</ambient><diffuse>0.56 0.65 0.73 1</diffuse></material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry><box><size>0.02149999 0.006 0.00599998</size></box></geometry>
+        <surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface>
+      </collision>
+    </link>
+    <link name="Robot_final_assembly_16">
+      <pose>-0.22314334 0.03462963 0.32413086 0 0 0</pose>
+      <inertial>
+        <pose>-0.00014178 0 0.00005992 0 0 0</pose>
+        <mass>0.00059234</mass>
+        <inertia><ixx>0.0000000026</ixx><ixy>0</ixy><ixz>-0.0000000002</ixz><iyy>0.000000024</iyy><iyz>0</iyz><izz>0.0000000241</izz></inertia>
+      </inertial>
+      <visual name="visual_0">
+        <pose>0.22314334 -0.03462963 -0.32413086 0 0 0</pose>
+        <geometry><mesh><uri>package://robot_final_assembly_description/meshes/Robot_final_assembly_16.stl</uri><scale>1 1 1</scale></mesh></geometry>
+        <material><ambient>0.56 0.65 0.73 1</ambient><diffuse>0.56 0.65 0.73 1</diffuse></material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry><box><size>0.02149999 0.006 0.00599998</size></box></geometry>
+        <surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface>
+      </collision>
+    </link>
+    <link name="Robot_final_assembly_15">
+      <pose>-0.3701662 0.03462963 0.32413085 0 0 0</pose>
+      <inertial>
+        <pose>0.00002573 0 0.00000002 0 0 0</pose>
+        <mass>0.0005042</mass>
+        <inertia><ixx>0.0000000113</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.0000000071</iyy><iyz>0</iyz><izz>0.0000000071</izz></inertia>
+      </inertial>
+      <visual name="visual_0">
+        <pose>0.3701662 -0.03462963 -0.32413085 0 0 0</pose>
+        <geometry><mesh><uri>package://robot_final_assembly_description/meshes/Robot_final_assembly_15.stl</uri><scale>1 1 1</scale></mesh></geometry>
+        <material><ambient>0.56 0.65 0.73 1</ambient><diffuse>0.56 0.65 0.73 1</diffuse></material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry><box><size>0.00600001 0.012 0.01199999</size></box></geometry>
+        <surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface>
+      </collision>
+    </link>
+    <link name="Robot_final_assembly_14">
+      <pose>-0.22339334 0.03462963 0.32413085 0 0 0</pose>
+      <inertial>
+        <pose>0.00002573 0 0.00000002 0 0 0</pose>
+        <mass>0.0005042</mass>
+        <inertia><ixx>0.0000000113</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.0000000071</iyy><iyz>0</iyz><izz>0.0000000071</izz></inertia>
+      </inertial>
+      <visual name="visual_0">
+        <pose>0.22339334 -0.03462963 -0.32413085 0 0 0</pose>
+        <geometry><mesh><uri>package://robot_final_assembly_description/meshes/Robot_final_assembly_14.stl</uri><scale>1 1 1</scale></mesh></geometry>
+        <material><ambient>0.56 0.65 0.73 1</ambient><diffuse>0.56 0.65 0.73 1</diffuse></material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry><box><size>0.006 0.012 0.01199999</size></box></geometry>
+        <surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface>
+      </collision>
+    </link>
+    <joint name="Robot_final_assembly_12_joint" type="fixed">
+      <parent>Robot_final_assembly_5</parent>
+      <child>Robot_final_assembly_12</child>
+    </joint>
+    <joint name="Robot_final_assembly_1_joint" type="fixed">
+      <parent>Robot_final_assembly_5</parent>
+      <child>Robot_final_assembly_1</child>
+    </joint>
+    <joint name="Robot_final_assembly_2_joint" type="fixed">
+      <parent>Robot_final_assembly_5</parent>
+      <child>Robot_final_assembly_2</child>
+    </joint>
+    <joint name="Robot_final_assembly_6_joint" type="fixed">
+      <parent>Robot_final_assembly_5</parent>
+      <child>Robot_final_assembly_6</child>
+    </joint>
+    <joint name="Robot_final_assembly_13_joint" type="fixed">
+      <parent>Robot_final_assembly_5</parent>
+      <child>Robot_final_assembly_13</child>
+    </joint>
+    <joint name="Robot_final_assembly_3_joint" type="fixed">
+      <parent>Robot_final_assembly_5</parent>
+      <child>Robot_final_assembly_3</child>
+    </joint>
+    <joint name="Robot_final_assembly_4_joint" type="fixed">
+      <parent>Robot_final_assembly_5</parent>
+      <child>Robot_final_assembly_4</child>
+    </joint>
+    <joint name="Robot_final_assembly_11_joint" type="fixed">
+      <parent>Robot_final_assembly_5</parent>
+      <child>Robot_final_assembly_11</child>
+    </joint>
+    <joint name="Robot_final_assembly_7_joint" type="fixed">
+      <parent>Robot_final_assembly_5</parent>
+      <child>Robot_final_assembly_7</child>
+    </joint>
+    <joint name="Robot_final_assembly_8_joint" type="fixed">
+      <parent>Robot_final_assembly_5</parent>
+      <child>Robot_final_assembly_8</child>
+    </joint>
+    <joint name="Robot_final_assembly_10_joint" type="fixed">
+      <parent>Robot_final_assembly_5</parent>
+      <child>Robot_final_assembly_10</child>
+    </joint>
+    <joint name="Robot_final_assembly_9_joint" type="fixed">
+      <parent>Robot_final_assembly_5</parent>
+      <child>Robot_final_assembly_9</child>
+    </joint>
+    <joint name="Robot_final_assembly_17_joint" type="fixed">
+      <parent>Robot_final_assembly_5</parent>
+      <child>Robot_final_assembly_17</child>
+    </joint>
+    <joint name="Robot_final_assembly_16_joint" type="fixed">
+      <parent>Robot_final_assembly_5</parent>
+      <child>Robot_final_assembly_16</child>
+    </joint>
+    <joint name="Robot_final_assembly_15_joint" type="fixed">
+      <parent>Robot_final_assembly_5</parent>
+      <child>Robot_final_assembly_15</child>
+    </joint>
+    <joint name="Robot_final_assembly_14_joint" type="fixed">
+      <parent>Robot_final_assembly_5</parent>
+      <child>Robot_final_assembly_14</child>
+    </joint>
+  </model>
+</sdf>
