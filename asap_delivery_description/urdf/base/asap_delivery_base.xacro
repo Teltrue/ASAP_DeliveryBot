@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!-- base_footprint sits on the ground; base_link is the robot body -->
+  <!-- One mesh visual. -->
+  <xacro:macro name="base_visual" params="name mesh xyz rpy material">
+    <visual name="${name}">
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+      <geometry>
+        <mesh filename="package://asap_delivery_description/meshes/${mesh}" scale="1 1 1"/>
+      </geometry>
+      <material name="${material}"/>
+    </visual>
+  </xacro:macro>
+
+  <link name="base_footprint"/>
+
+  <link name="base_link">
+    <!-- Combined inertial of every part below -->
+    <inertial>
+      <origin xyz="-0.001514 -0.000833 0.081024" rpy="0 0 0"/>
+      <mass value="1.021"/>
+      <inertia ixx="0.004876" iyy="0.01148" izz="0.01185" ixy="-0.00001423" ixz="0.0002269" iyz="-0.00001865"/>
+    </inertial>
+    <xacro:base_visual name="robot_final_assembly_5" mesh="robot_final_assembly_5.stl" xyz="0.000622 -0.0005 0.0875" rpy="0 0 -1.570796" material="grey"/>
+    <xacro:base_visual name="robot_final_assembly_12" mesh="robot_final_assembly_12.stl" xyz="0.000622 -0.0005 0.0875" rpy="0 0 -1.570796" material="grey"/>
+    <xacro:base_visual name="robot_final_assembly_6" mesh="robot_final_assembly_6.stl" xyz="0.000622 -0.0005 0.0875" rpy="0 0 -1.570796" material="grey"/>
+    <xacro:base_visual name="robot_final_assembly_11" mesh="robot_final_assembly_11.stl" xyz="0.000622 -0.0005 0.0875" rpy="0 0 -1.570796" material="grey"/>
+    <xacro:base_visual name="robot_final_assembly_7" mesh="robot_final_assembly_7.stl" xyz="0.000622 -0.0005 0.0875" rpy="0 0 -1.570796" material="grey"/>
+    <xacro:base_visual name="robot_final_assembly_8" mesh="robot_final_assembly_8.stl" xyz="0.000622 -0.0005 0.0875" rpy="0 0 -1.570796" material="grey"/>
+    <xacro:base_visual name="robot_final_assembly_10" mesh="robot_final_assembly_10.stl" xyz="0.000622 -0.0005 0.0875" rpy="0 0 -1.570796" material="grey"/>
+    <xacro:base_visual name="robot_final_assembly_9" mesh="robot_final_assembly_9.stl" xyz="0.000622 -0.0005 0.0875" rpy="0 0 -1.570796" material="grey"/>
+    <xacro:base_visual name="robot_final_assembly_17" mesh="robot_final_assembly_17.stl" xyz="0.000622 -0.0005 0.0875" rpy="0 0 -1.570796" material="grey"/>
+    <xacro:base_visual name="robot_final_assembly_16" mesh="robot_final_assembly_16.stl" xyz="0.000622 -0.0005 0.0875" rpy="0 0 -1.570796" material="grey"/>
+    <xacro:base_visual name="robot_final_assembly_15" mesh="robot_final_assembly_15.stl" xyz="0.000622 -0.0005 0.0875" rpy="0 0 -1.570796" material="grey"/>
+    <xacro:base_visual name="robot_final_assembly_14" mesh="robot_final_assembly_14.stl" xyz="0.000622 -0.0005 0.0875" rpy="0 0 -1.570796" material="grey"/>
+
+    <!-- Collision kept simple: a box around the body -->
+    <collision>
+      <origin xyz="0.000567 0.001 0.0855" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.32011 0.175773 0.177"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="base_footprint_joint" type="fixed">
+    <origin xyz="0 0 ${wheel_radius}" rpy="0 0 0"/>
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+  </joint>
+</robot>

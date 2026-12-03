@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <xacro:macro name="asap_delivery_wheel_joints">
+        <joint name="base_left_wheel_joint">
+            <command_interface name="velocity">
+                <param name="min">-10</param>
+                <param name="max">10</param>
+            </command_interface>
+            <state_interface name="position"/>
+            <state_interface name="velocity"/>
+        </joint>
+
+        <joint name="base_right_wheel_joint">
+            <command_interface name="velocity">
+                <param name="min">-10</param>
+                <param name="max">10</param>
+            </command_interface>
+            <state_interface name="position"/>
+            <state_interface name="velocity"/>
+        </joint>
+    </xacro:macro>
+
+    <xacro:if value="${hardware == 'sim'}">
+        <ros2_control name="asap_delivery_sim_wheels" type="system">
+            <hardware>
+                <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+            </hardware>
+            <xacro:asap_delivery_wheel_joints/>
+        </ros2_control>
+
+        <gazebo>
+            <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+                <parameters>$(arg controllers_file)</parameters>
+            </plugin>
+        </gazebo>
+    </xacro:if>
+
+    <xacro:if value="${hardware == 'real'}">
+        <!-- is_async: read()/write() run in their own thread, so serial I/O never delays the controller loop. -->
+        <ros2_control name="asap_delivery_real_wheels" type="system" is_async="true">
+            <hardware>
+                <plugin>asap_delivery_hardware/AsapDeliverySystem</plugin>
+                <param name="device">$(arg device)</param>
+                <param name="baud_rate">115200</param>
+                <param name="pid_rate">50</param>
+                <param name="left_wheel_joint">base_left_wheel_joint</param>
+                <param name="right_wheel_joint">base_right_wheel_joint</param>
+                <!-- TODO(group): the CPR that `mbp_tune.py bench` measured. Must equal LEFT/RIGHT_ENC_CPR in firmware/asap_delivery_arduino/config.h: the plugin refuses to start otherwise. 3951 is MoSH-B's placeholder, set in both places until you measure. -->
+                <param name="cpr_left">3954</param>
+                <param name="cpr_right">3954</param>
+                <!-- Leave false: directions are fixed in config.h (bench tells you which flags to flip). -->
+                <param name="invert_left">false</param>
+                <param name="invert_right">false</param>
+                <!-- TODO(group): rad/s, from autotune's last lines (70% of the measured top speed). -->
+                <param name="max_wheel_speed">4.4</param>
+                <param name="stale_warn_ms">100</param>
+                <!-- Long enough to ride out a Nano reboot (bootloader + handshake). -->
+                <param name="stale_error_ms">2000</param>
+                <!-- No gain params: the gains autotune saved in the Nano's EEPROM are used. -->
+            </hardware>
+            <xacro:asap_delivery_wheel_joints/>
+        </ros2_control>
+    </xacro:if>
+</robot>

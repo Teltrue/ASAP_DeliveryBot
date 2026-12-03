@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!-- Drive wheel: mesh visuals, cylinder collision, solid-cylinder inertia from the yaml mass -->
+  <xacro:macro name="drive_wheel" params="link joint xyz **visuals">
+    <link name="${link}">
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="${wheel_mass}"/>
+        <inertia ixx="${wheel_mass * (3 * wheel_radius**2 + wheel_width**2) / 12}" iyy="${0.5 * wheel_mass * wheel_radius**2}" izz="${wheel_mass * (3 * wheel_radius**2 + wheel_width**2) / 12}" ixy="0.0" ixz="0.0" iyz="0.0"/>
+      </inertial>
+      <xacro:insert_block name="visuals"/>
+      <collision>
+        <origin xyz="0 0 0" rpy="${pi/2} 0 0"/>
+        <geometry>
+          <cylinder radius="${wheel_radius}" length="${wheel_width}"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="${joint}" type="continuous">
+      <origin xyz="${xyz}" rpy="0 0 0"/>
+      <parent link="base_link"/>
+      <child link="${link}"/>
+      <axis xyz="0 1 0"/>
+      <limit effort="10" velocity="10"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:drive_wheel link="left_wheel_link" joint="base_left_wheel_joint" xyz="0 ${wheel_separation / 2} 0">
+    <visuals>
+      <visual name="robot_final_assembly_1">
+        <origin xyz="0.000622 -0.096636 0.0875" rpy="0 0 -1.570796"/>
+        <geometry>
+          <mesh filename="package://asap_delivery_description/meshes/robot_final_assembly_1.stl" scale="1 1 1"/>
+        </geometry>
+        <material name="grey"/>
+      </visual>
+      <visual name="robot_final_assembly_3">
+        <origin xyz="0.000622 -0.096636 0.0875" rpy="0 0 -1.570796"/>
+        <geometry>
+          <mesh filename="package://asap_delivery_description/meshes/robot_final_assembly_3.stl" scale="1 1 1"/>
+        </geometry>
+        <material name="grey"/>
+      </visual>
+    </visuals>
+  </xacro:drive_wheel>
+
+  <xacro:drive_wheel link="right_wheel_link" joint="base_right_wheel_joint" xyz="0 ${-wheel_separation / 2} 0">
+    <visuals>
+      <visual name="robot_final_assembly_2">
+        <origin xyz="0.000622 0.095636 0.0875" rpy="0 0 -1.570796"/>
+        <geometry>
+          <mesh filename="package://asap_delivery_description/meshes/robot_final_assembly_2.stl" scale="1 1 1"/>
+        </geometry>
+        <material name="grey"/>
+      </visual>
+      <visual name="robot_final_assembly_4">
+        <origin xyz="0.000622 0.095636 0.0875" rpy="0 0 -1.570796"/>
+        <geometry>
+          <mesh filename="package://asap_delivery_description/meshes/robot_final_assembly_4.stl" scale="1 1 1"/>
+        </geometry>
+        <material name="grey"/>
+      </visual>
+    </visuals>
+  </xacro:drive_wheel>
+</robot>

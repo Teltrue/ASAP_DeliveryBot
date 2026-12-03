@@ -1,0 +1,68 @@
+# ASAP Delivery Bot settings for Nav2. slam_nav.launch.py loads nav2_bringup's own params/nav2_params.yaml (of the
+# ROS version installed), puts these values on top, and renames base_link to base_footprint everywhere.
+# Speeds stay inside the limits in asap_delivery_real_controllers.yaml (0.15 m/s, 1.0 rad/s until autotune; raise both after).
+
+controller_server:
+  ros__parameters:
+    enable_stamped_cmd_vel: true        # diff_drive_controller on Jazzy takes TwistStamped
+    progress_checker:
+      required_movement_radius: 0.2
+      movement_time_allowance: 15.0
+    general_goal_checker:
+      xy_goal_tolerance: 0.15
+    FollowPath:                         # MPPI (the default controller)
+      vx_max: 0.12
+      vx_min: -0.08
+      wz_max: 0.8
+      ax_max: 0.5
+      ax_min: -0.5
+      az_max: 1.5
+      CostCritic:                       # check the real footprint (set below), not a circle
+        consider_footprint: true
+      TrajectoryValidator:
+        consider_footprint: true
+
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      # Every mesh of the robot (and the estimated casters at +-0.14) spans x -0.16..+0.16, y +-0.11 (wheels),
+      # in base_footprint (the wheel axle). Plus 1 cm. Circumscribed radius 0.21 m.
+      footprint: "[[0.17, 0.12], [0.17, -0.12], [-0.17, -0.12], [-0.17, 0.12]]"
+      transform_tolerance: 0.5          # TF crosses Wi-Fi from the Pi
+      inflation_layer:
+        inflation_radius: 0.30
+
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      footprint: "[[0.17, 0.12], [0.17, -0.12], [-0.17, -0.12], [-0.17, 0.12]]"
+      transform_tolerance: 0.5
+      inflation_layer:
+        inflation_radius: 0.30
+
+behavior_server:
+  ros__parameters:
+    enable_stamped_cmd_vel: true
+    max_rotational_vel: 0.8
+    min_rotational_vel: 0.3
+    rotational_acc_lim: 1.5
+
+velocity_smoother:
+  ros__parameters:
+    enable_stamped_cmd_vel: true
+    max_velocity: [0.12, 0.0, 0.8]
+    min_velocity: [-0.12, 0.0, -0.8]
+    max_accel: [0.5, 0.0, 1.5]
+    max_decel: [-0.5, 0.0, -1.5]
+
+collision_monitor:
+  ros__parameters:
+    enable_stamped_cmd_vel: true
+
+docking_server:
+  ros__parameters:
+    enable_stamped_cmd_vel: true
+
+following_server:
+  ros__parameters:
+    enable_stamped_cmd_vel: true

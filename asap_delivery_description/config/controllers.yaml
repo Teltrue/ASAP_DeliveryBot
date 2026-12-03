@@ -1,0 +1,27 @@
+# ros2_control configuration.
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+    use_sim_time: true
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+    diff_drive_controller:
+      type: diff_drive_controller/DiffDriveController
+
+# Wheel separation and radius were measured from the model; check them against the robot.
+diff_drive_controller:
+  ros__parameters:
+    left_wheel_names: ["base_left_wheel_joint"]
+    right_wheel_names: ["base_right_wheel_joint"]
+    wheel_separation: 0.19227
+    wheel_radius: 0.034
+    base_frame_id: base_footprint
+    odom_frame_id: odom
+    publish_rate: 50.0
+    enable_odom_tf: true
+    position_feedback: true
+    cmd_vel_timeout: 0.5
+    linear.x.max_velocity: 1.0
+    linear.x.min_velocity: -1.0
+    angular.z.max_velocity: 2.0
+    angular.z.min_velocity: -2.0

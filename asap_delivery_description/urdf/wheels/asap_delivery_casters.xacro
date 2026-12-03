@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!-- Two ball casters, front and back. They are not in the CAD (3 Dec 2026): the positions and size below are estimates. TODO(group): measure each ball's centre from the wheel axle (x) and its diameter, and put them here. The body's underside is 35 mm above the ground; each ball touches the ground and slides (see the gazebo xacro). -->
+  <xacro:property name="caster_radius" value="0.0125"/>   <!-- TODO: measure (25 mm ball assumed) -->
+  <xacro:property name="caster_x" value="0.14"/>          <!-- TODO: measure (20 mm in from each end of the 320 mm body) -->
+
+  <xacro:macro name="ball_caster" params="name x">
+    <link name="${name}_caster_link">
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="0.01"/>
+        <inertia ixx="6.25e-7" iyy="6.25e-7" izz="6.25e-7" ixy="0" ixz="0" iyz="0"/>
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <sphere radius="${caster_radius}"/>
+        </geometry>
+        <material name="grey"/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <sphere radius="${caster_radius}"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="${name}_caster_joint" type="fixed">
+      <origin xyz="${x} 0 ${caster_radius - wheel_radius}" rpy="0 0 0"/>
+      <parent link="base_link"/>
+      <child link="${name}_caster_link"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:ball_caster name="front" x="${caster_x}"/>
+  <xacro:ball_caster name="back" x="${-caster_x}"/>
+</robot>
