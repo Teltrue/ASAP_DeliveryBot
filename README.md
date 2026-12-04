@@ -35,22 +35,24 @@ ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -p stamped:=true
 
 ### Real robot
 
-The MBP bridge kit (`mbp_bridge_kit/`, guide `docs/mbp_bridge_setup_guide.pdf`) has the tools and the full steps.
+The tuning and link-check tools are in [`tools/`](tools/README.md) (from the MBP bridge kit; its guide
+`docs/mbp_bridge_setup_guide.pdf` has the full background).
 Robot on a box, wheels off the ground, battery charged, for every step that turns the motors.
 
 1. **Flash** `firmware/asap_delivery_arduino/asap_delivery_arduino.ino` (Arduino Nano, ATmega328P; "Old Bootloader" if the upload fails). Standard
-   pinout: no edits. One warning ("CPR are placeholders") is expected.
-2. **Bench:** `python3 mbp_bridge_kit/tools/mbp_tune.py bench`. Paste the lines it prints into
-   `firmware/asap_delivery_arduino/config.h` (CPR, `CPR_MEASURED 1`, any direction flags) and the CPR into
-   `asap_delivery_description/urdf/ros2_control/asap_delivery_ros2_control.xacro` (`cpr_left`, `cpr_right`). Flash again: no warnings.
-3. **Autotune:** `python3 mbp_bridge_kit/tools/mbp_tune.py autotune`. Saves the gains in the Nano. Put the
-   `max_wheel_speed` it prints into the ros2_control xacro and the speed limits into `asap_delivery_bringup/config/asap_delivery_real_controllers.yaml`.
+   pinout: no edits. No warnings (the CPR is measured).
+2. **Bench:** done on 3 Dec 2026 (both wheels forward, CPR 3954, already in `config.h` and the xacro). Only after
+   changing motors or encoders: `python3 tools/mbp_tune.py bench --port <port>`.
+3. **Autotune:** `python3 tools/mbp_tune.py autotune --port <port> --max-pwm 150`. Saves the gains in the Nano.
+   Step-by-step instructions, how to read the result and where to put `max_wheel_speed` and the speed limits:
+   **[tools/README.md](tools/README.md)**. Run it from a laptop with the Nano on its USB, or from the Pi with the Nano on the
+   UART, not the Pi 3 A+'s USB port.
 4. **Pi UART:** wire the Nano to the Pi through the level shifter and configure the Pi (guide section 7). Check with
-   `python3 mbp_bridge_kit/tools/mbp_check.py /dev/serial0 --seconds 30 --cpr <yours>`: OVERALL PASS.
+   `python3 tools/mbp_check.py /dev/ttyAMA0 --seconds 30 --cpr 3954`: OVERALL PASS.
 5. **Run:** `ros2 launch asap_delivery_bringup real_robot.launch.py` (finds the Pi UART, else USB), then teleop as above.
 
-**Send back** (so the repo can be filled in): the bench printout (CPR and direction flags), autotune's last lines
-(gains, `max_wheel_speed`, limits), the robot's weight, and the measured wheel separation (tyre centre to tyre centre).
+**Send back** (so the repo can be filled in): autotune's last lines (gains, `max_wheel_speed`, limits), the battery
+voltage, the robot's weight, and the measured wheel separation (tyre centre to tyre centre).
 
 ### Nano on the Pi's USB (while flashing and tuning)
 
